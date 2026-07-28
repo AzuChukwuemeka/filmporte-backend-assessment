@@ -14,6 +14,7 @@ import {
   RefreshTokenReusedException,
 } from '../../common/exceptions/app.exceptions';
 import { User } from '../users/entities/user.entity';
+import { RefreshToken } from './entities/refresh-token.entity';
 import { AuditEvent } from '../../common/audit/audit-event';
 
 jest.mock('bcrypt');
@@ -22,8 +23,6 @@ describe('AuthService', () => {
   let service: AuthService;
   let usersService: jest.Mocked<UsersService>;
   let refreshTokensService: jest.Mocked<RefreshTokensService>;
-  let jwtService: jest.Mocked<JwtService>;
-  let configService: jest.Mocked<ConfigService>;
   let eventEmitter: jest.Mocked<EventEmitter2>;
 
   const mockUser: User = {
@@ -88,13 +87,11 @@ describe('AuthService', () => {
     service = module.get<AuthService>(AuthService);
     usersService = module.get(UsersService);
     refreshTokensService = module.get(RefreshTokensService);
-    jwtService = module.get(JwtService);
-    configService = module.get(ConfigService);
     eventEmitter = module.get(EventEmitter2);
 
     refreshTokensService.issue.mockResolvedValue({
       raw: 'raw-refresh-token',
-      entity: { id: 'new-token-2' } as any,
+      entity: { id: 'new-token-2' } as RefreshToken,
     });
   });
 
