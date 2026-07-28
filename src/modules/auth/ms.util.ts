@@ -6,7 +6,7 @@ const UNIT_MS: Record<string, number> = {
   d: 24 * 60 * 60 * 1000,
 };
 
-export default function ms(input: string): number {
+export function ms(input: string): number {
   const match = /^(\d+)(ms|s|m|h|d)$/.exec(input.trim());
   if (!match) {
     throw new Error(

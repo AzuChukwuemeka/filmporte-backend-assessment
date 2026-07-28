@@ -9,7 +9,7 @@ import { RefreshTokensService } from './refresh-tokens.service';
 import { JwtStrategy } from './strategies/jwt.strategy';
 import { RefreshToken } from './entities/refresh-token.entity';
 import { UsersModule } from '../users/users.module';
-import ms from './ms.util';
+import { ms } from './ms.util';
 
 @Module({
   imports: [

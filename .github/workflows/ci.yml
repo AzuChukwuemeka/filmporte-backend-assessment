@@ -31,5 +31,3 @@ jobs:
 
       - name: Unit tests
         run: npm test
-        # Due to timing for this project i wasn't able to properly write tests so don't fail just continue on error
-        continue-on-error: true
