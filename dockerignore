@@ -1,0 +1,15 @@
+node_modules
+dist
+coverage
+.git
+.gitattributes
+.gitignore
+.env
+.env.*
+*.log
+npm-debug.log*
+test
+.vscode
+.idea
+Dockerfile
+docker-compose.yml
